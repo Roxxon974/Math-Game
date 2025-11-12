@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Math Game :)</title>
+  <style>
+    body {
+      font-family: "Courier New", monospace;
+      text-align: center;
+      padding-top: 50px;
+      background-color: #0b3d0b; /* dark green chalkboard */
+      color: #b6fcb6; /* light green chalk text */
+      overflow: hidden;
+      position: relative;
+      height: 100vh;
+    }
+
+    /* Question and game elements */
+    #question {
+      font-size: 28px;
+      margin: 20px;
+      color: #b6fcb6;
+      position: relative;
+      z-index: 1;
+    }
+    input {
+      font-size: 20px;
+      padding: 5px;
+      width: 80px;
+      text-align: center;
+      border-radius: 5px;
+      border: 2px solid #b6fcb6;
+      background-color: #0b3d0b;
+      color: #b6fcb6;
+      position: relative;
+      z-index: 1;
+    }
+    button {
+      font-size: 18px;
+      padding: 8px 16px;
+      margin-top: 10px;
+      cursor: pointer;
+      background-color: #b6fcb6;
+      color: #0b3d0b;
+      border: none;
+      border-radius: 5px;
+      position: relative;
+      z-index: 1;
+    }
+    #result {
+      font-size: 22px;
+      margin-top: 15px;
+      color: #ffb6b6;
+      position: relative;
+      z-index: 1;
+    }
+    #score {
+      font-size: 22px;
+      margin-top: 20px;
+      color: #b6fcb6;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Floating math signs */
+    .math-sign {
+      position: absolute;
+      color: #b6fcb6;
+      font-weight: bold;
+      user-select: none;
+      pointer-events: none;
+      text-shadow: 0 0 3px #b6fcb6;
+    }
+
+    @keyframes float-up {
+      0% { transform: translateY(110vh) rotate(0deg); }
+      100% { transform: translateY(-100px) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🧠 Math Game</h1>
+  <div id="question"></div>
+  <input id="answer" type="number" placeholder="Answer">
+  <button onclick="checkAnswer()">Submit</button>
+  <p id="result"></p>
+  <p id="score">Score: 0</p>
+
+  <script>
+    // Game logic
+    let num1, num2, operator, score = 0;
+
+    function newQuestion() {
+      num1 = Math.floor(Math.random() * 20) + 1;
+      num2 = Math.floor(Math.random() * 20) + 1;
+      const ops = ['+', '*'];
+      operator = ops[Math.floor(Math.random() * ops.length)];
+
+      document.getElementById("question").innerText = `Solve: ${num1} ${operator} ${num2} = ?`;
+      document.getElementById("answer").value = '';
+      document.getElementById("result").innerText = '';
+    }
+
+    function checkAnswer() {
+      const ans = Number(document.getElementById("answer").value);
+      let correct = operator === '+' ? num1 + num2 : num1 * num2;
+
+      if (ans === correct) {
+        score++;
+        document.getElementById("result").innerText = "✅ Correct!";
+      } else {
+        document.getElementById("result").innerText = `❌ Wrong! Answer: ${correct}`;
+      }
+
+      document.getElementById("score").innerText = `Score: ${score}`;
+      setTimeout(newQuestion, 1200);
+    }
+
+    newQuestion();
+
+    // Floating math signs
+    const signs = ['+', '-', '×', '=', '%', '*'];
+    for (let i = 0; i < 50; i++) {
+      const sign = document.createElement('div');
+      sign.className = 'math-sign';
+      sign.innerText = signs[Math.floor(Math.random() * signs.length)];
+      sign.style.left = Math.random() * window.innerWidth + 'px';
+      sign.style.fontSize = (20 + Math.random() * 30) + 'px';
+      sign.style.animation = `float-up ${10 + Math.random() * 10}s linear infinite`;
+      sign.style.animationDelay = Math.random() * 5 + 's';
+      document.body.appendChild(sign);
+    }
+  </script>
+</body>
+</html>
